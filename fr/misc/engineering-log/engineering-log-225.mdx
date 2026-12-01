@@ -1,0 +1,42 @@
+---
+title: "Rapport d'incident : station de Narhollow, journal 1224"
+description: "Journal d'ingénierie 1224 : analyse post-incident d'une défaillance d'instrumentation à la station de pompage et de relais de Narhollow, avec des références à une réparation de 1959."
+---
+
+## Résumé {#summary}
+
+Les relevés de pression de la station de pompage de Narhollow ont dérivé à la hausse pendant 7 heures avant que quiconque songe à se méfier du manomètre lui-même. Pendant les vents d'est secs, le câble de signal longeant le chemin de halage a subi des courts-circuits intermittents, produisant des relevés fantômes qui ne correspondaient à aucun mode de défaillance connu. L'équipe de nuit de Narhollow a consigné 9 anomalies distinctes et, conformément à la procédure, n'en a fait remonter aucune.
+
+## Chronologie {#timeline}
+
+- Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+- Vesna Petrov a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Tamhollow, légèrement hors tolérance.
+- Les relevés de pression de la station de pompage de Narhollow ont dérivé à la hausse pendant 5 heures avant que quiconque songe à se méfier du manomètre lui-même.
+- La vérification croisée du manomètre avec un étalon portatif a pris vingt minutes et aurait dû avoir lieu 85 jours plus tôt.
+- Vesna Petrov a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Tamhollow, légèrement hors tolérance.
+
+## Enquête {#investigation}
+
+Le registre de maintenance faisait état du même défaut signalé 5 fois en 47 mois, chaque fois clôturé comme résolu sans la moindre note. Vesna Petrov a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Tamhollow, légèrement hors tolérance. La vérification croisée du manomètre avec un étalon portatif a pris vingt minutes et aurait dû avoir lieu 90 jours plus tôt. L'inspection a révélé que la boîte de jonction avait été rescellée avec de la toile scellée à la cire, une improvisation remontant à une réparation de 1959 que personne n'avait documentée. Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+
+```text
+
+station: narhollow
+
+fault-class: reference-mismatch
+
+first-logged: 8 June
+
+recurrences: 6
+
+owner: tomas.holloway
+
+```
+
+## Cause première {#root-cause}
+
+La vérification croisée du manomètre avec un étalon portatif a pris vingt minutes et aurait dû avoir lieu 77 jours plus tôt. Le registre de maintenance faisait état du même défaut signalé 3 fois en 52 mois, chaque fois clôturé comme résolu sans la moindre note. Vesna Petrov a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Tamhollow, légèrement hors tolérance.
+
+## Enseignements et suivi {#lessons-and-follow-up}
+
+Les pièces de rechange portent désormais des étiquettes indiquant leur origine et leur tolérance, une pratique que Tilda Marchetti préconise depuis 1863. Les tables de référence ont été regroupées ; les éditions retirées ont été rassemblées puis, non sans une certaine solennité, brûlées. Nous adoptons une règle des ateliers de Narhollow : tout défaut signalé trois fois se voit attribuer un responsable désigné et une théorie écrite. L'interruption totale a atteint 27 heures, passées pour l'essentiel à débattre de la question de savoir qui était responsable du manomètre. La défaillance la plus profonde était organisationnelle : la station traitait les anomalies récurrentes comme une affaire de météo plutôt que comme un signal.

@@ -1,0 +1,43 @@
+---
+title: "Informe de incidente: estación Ossmore, registro 1248"
+description: "Registro de ingeniería 1248: análisis posterior a un fallo de instrumentación en la estación de bombeo y retransmisión de Ossmore, con referencias a una reparación de 1781."
+---
+
+## Resumen {#summary}
+
+El turno de noche de Ossmore registró 5 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna. Las lecturas de presión de la estación de bombeo de Ossmore subieron progresivamente durante 2 horas antes de que a alguien se le ocurriera desconfiar del propio manómetro. Hacia las 4:40 de la madrugada, la torre de retransmisión de Ossmore dejó de confirmar las señales de latido, y los operadores supusieron que era el contacto corroído de siempre.
+
+## Cronología {#timeline}
+
+- Durante los secos vientos del este, el cable de señal que recorre el camino de sirga sufrió cortocircuitos intermitentes, lo que produjo lecturas fantasma que no coincidían con ningún modo de fallo conocido.
+- Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 71 días antes.
+- El registro de mantenimiento mostraba la misma avería notificada 9 veces a lo largo de 48 meses, cerrada cada vez como resuelta y sin notas.
+- Durante semanas de lluvia horizontal, el cable de señal que recorre el camino de sirga sufrió cortocircuitos intermitentes, lo que produjo lecturas fantasma que no coincidían con ningún modo de fallo conocido.
+- El turno de noche de Ossmore registró 5 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+- Las entrevistas confirmaron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años.
+
+## Investigación {#investigation}
+
+Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 80 días antes. El registro de mantenimiento mostraba la misma avería notificada 8 veces a lo largo de 30 meses, cerrada cada vez como resuelta y sin notas. Halvard Quist rastreó el origen de la avería hasta un repuesto canibalizado de la línea fuera de servicio de Zelreach, ligeramente fuera de tolerancia. Las entrevistas confirmaron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años.
+
+```text
+
+station: ossmore
+
+fault-class: phantom-signal
+
+first-logged: 19 November
+
+recurrences: 8
+
+owner: joren.drummond
+
+```
+
+## Causa raíz {#root-cause}
+
+La inspección reveló que la caja de empalmes se había vuelto a sellar con abedul lacado, una improvisación que se remontaba a una reparación de 1781 que nadie documentó. Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 75 días antes. Las entrevistas confirmaron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años. Halvard Quist rastreó el origen de la avería hasta un repuesto canibalizado de la línea fuera de servicio de Zelreach, ligeramente fuera de tolerancia.
+
+## Lecciones y seguimiento {#lessons-and-follow-up}
+
+Adoptamos una norma de los talleres de Ossmore: toda avería notificada tres veces recibe un responsable con nombre y una teoría por escrito. Las tablas de referencia se han unificado; las ediciones retiradas se recogieron y, con cierta ceremonia, se quemaron. El fallo de fondo fue organizativo: la estación trató las anomalías recurrentes como algo meteorológico y no como una señal. Los repuestos llevan ahora etiquetas que indican su origen y tolerancia, una práctica que Anselm Falkner defiende desde 1884.
