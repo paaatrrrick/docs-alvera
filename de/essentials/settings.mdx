@@ -1,0 +1,318 @@
+---
+title: 'Globale Einstellungen in docs.json'
+description: 'Referenz für jede docs.json-Eigenschaft, die Seitenname, Theme, Farben, Logo, Navigation und Integrationen deiner Mintlify-Dokumentation steuert.'
+icon: 'gear'
+---
+
+Jede Mintlify-Seite benötigt eine `docs.json`-Datei mit den zentralen Konfigurationseinstellungen. Mehr über die [Eigenschaften](#properties) erfährst du unten.
+
+## Eigenschaften {#properties}
+
+<ResponseField name="name" type="string" required>
+Name deines Projekts. Wird für den globalen Titel verwendet.
+
+Beispiel: `mintlify`
+
+</ResponseField>
+
+<ResponseField name="navigation" type="Navigation[]" required>
+  Ein Array von Gruppen mit allen Seiten innerhalb der jeweiligen Gruppe
+  <Expandable title="Navigation">
+    <ResponseField name="group" type="string">
+    Der Name der Gruppe.
+
+    Beispiel: `Settings`
+
+    </ResponseField>
+    <ResponseField name="pages" type="string[]">
+    Die relativen Pfade zu den Markdown-Dateien, die als Seiten dienen.
+
+    Beispiel: `["customization", "page"]`
+
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="logo" type="string or object">
+  Pfad zum Logobild oder Objekt mit Pfaden zu den Logobildern für den Modus „light“ und „dark“
+  <Expandable title="Logo">
+    <ResponseField name="light" type="string">
+      Pfad zum Logo im hellen Modus
+    </ResponseField>
+    <ResponseField name="dark" type="string">
+      Pfad zum Logo im dunklen Modus
+    </ResponseField>
+    <ResponseField name="href" type="string" default="/">
+      Wohin ein Klick auf das Logo führt
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="favicon" type="string">
+  Pfad zum Favicon-Bild
+</ResponseField>
+
+<ResponseField name="colors" type="Colors">
+  Hex-Farbcodes für dein globales Theme
+  <Expandable title="Colors">
+    <ResponseField name="primary" type="string" required>
+      Die Primärfarbe. Wird im hellen Modus am häufigsten für hervorgehobene
+      Inhalte, Abschnittsüberschriften und Akzente verwendet
+    </ResponseField>
+    <ResponseField name="light" type="string">
+      Die Primärfarbe für den dunklen Modus. Wird im dunklen Modus am häufigsten
+      für hervorgehobene Inhalte, Abschnittsüberschriften und Akzente verwendet
+    </ResponseField>
+    <ResponseField name="dark" type="string">
+      Die Primärfarbe für wichtige Schaltflächen
+    </ResponseField>
+    <ResponseField name="background" type="object">
+      Die Hintergrundfarbe im hellen und im dunklen Modus
+      <Expandable title="Object">
+        <ResponseField name="light" type="string" required>
+          Der Hex-Farbcode des Hintergrunds im hellen Modus
+        </ResponseField>
+        <ResponseField name="dark" type="string" required>
+          Der Hex-Farbcode des Hintergrunds im dunklen Modus
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="topbarLinks" type="TopbarLink[]">
+  Array aus `name`- und `url`-Werten der Links, die du in die obere Leiste aufnehmen möchtest
+  <Expandable title="TopbarLink">
+    <ResponseField name="name" type="string">
+    Der Name der Schaltfläche.
+
+    Beispiel: `Contact us`
+    </ResponseField>
+    <ResponseField name="url" type="string">
+    Die URL, die sich beim Klick auf die Schaltfläche öffnet. Beispiel: `https://mintlify.com/docs`
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="topbarCtaButton" type="Call to Action">
+  <Expandable title="Topbar Call to Action">
+    <ResponseField name="type" type={'"link" or "github"'} default="link">
+    Link zeigt eine Schaltfläche. GitHub zeigt die Repository-Informationen unter der angegebenen URL einschließlich der Anzahl der GitHub-Sterne.
+    </ResponseField>
+    <ResponseField name="url" type="string">
+    Bei `link`: Wohin die Schaltfläche verlinkt.
+    
+    Bei `github`: Link zum Repository, aus dem GitHub-Informationen geladen werden.
+    </ResponseField>
+    <ResponseField name="name" type="string">
+    Text in der Schaltfläche. Nur erforderlich, wenn `type` den Wert `link` hat.
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="versions" type="string[]">
+  Array von Versionsnamen. Verwende dies nur, wenn du verschiedene Versionen
+  der Dokumentation mit einem Dropdown in der Navigationsleiste anzeigen möchtest.
+</ResponseField>
+
+<ResponseField name="anchors" type="Anchor[]">
+  Ein Array der Anker, einschließlich `icon`, `color` und `url`.
+  <Expandable title="Anchor">
+    <ResponseField name="icon" type="string">
+    Das [Font Awesome](https://fontawesome.com/search?q=heart)-Icon, das den Anker darstellt.
+
+    Beispiel: `comments`
+    </ResponseField>
+    <ResponseField name="name" type="string">
+    Der Name der Anker-Beschriftung.
+
+    Beispiel: `Community`
+    </ResponseField>
+    <ResponseField name="url" type="string">
+      Der Anfang der URL, der festlegt, welche Seiten zum Anker gehören. In der Regel ist das der Name des Ordners, in dem deine Seiten liegen.
+    </ResponseField>
+    <ResponseField name="color" type="string">
+      Die Hex-Farbe des Hintergrunds des Anker-Icons. Kann auch ein Farbverlauf sein, wenn du ein Objekt mit den Eigenschaften `from` und `to` übergibst, die jeweils eine Hex-Farbe sind.
+    </ResponseField>
+    <ResponseField name="version" type="string">
+      Wird verwendet, wenn du einen Anker ausblenden möchtest, bis die richtige Dokumentationsversion ausgewählt ist.
+    </ResponseField>
+    <ResponseField name="isDefaultHidden" type="boolean" default="false">
+      Übergib `true`, wenn du den Anker ausblenden möchtest, bis du jemanden direkt auf eine Seite darin verlinkst.
+    </ResponseField>
+    <ResponseField name="iconType" default="duotone" type="string">
+      Einer der Werte: "brands", "duotone", "light", "sharp-solid", "solid" oder "thin"
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="topAnchor" type="Object">
+  Überschreibe die Standardkonfiguration für den obersten Anker.
+  <Expandable title="Object">
+    <ResponseField name="name" default="Documentation" type="string">
+      Der Name des obersten Ankers
+    </ResponseField>
+    <ResponseField name="icon" default="book-open" type="string">
+      Font-Awesome-Icon.
+    </ResponseField>
+    <ResponseField name="iconType" default="duotone" type="string">
+      Einer der Werte: "brands", "duotone", "light", "sharp-solid", "solid" oder "thin"
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="tabs" type="Tabs[]">
+  Ein Array von Navigations-Tabs.
+  <Expandable title="Tabs">
+    <ResponseField name="name" type="string">
+      Der Name der Tab-Beschriftung.
+    </ResponseField>
+    <ResponseField name="url" type="string">
+      Der Anfang der URL, der festlegt, welche Seiten zum Tab gehören. In der Regel
+      ist das der Name des Ordners, in dem deine Seiten liegen.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="api" type="API">
+  Konfiguration für API-Einstellungen. Mehr über API-Seiten erfährst du unter [API-Komponenten](https://mintlify.com/docs/api-playground/overview).
+  <Expandable title="API">
+    <ResponseField name="baseUrl" type="string">
+      Die Basis-URL für alle API-Endpunkte. Wenn `baseUrl` ein Array ist, werden mehrere Basis-URL-Optionen
+      aktiviert, zwischen denen der Nutzer wechseln kann.
+    </ResponseField>
+
+    <ResponseField name="auth" type="Auth">
+      <Expandable title="Auth">
+        <ResponseField name="method" type='"bearer" | "basic" | "key"'>
+          Die Authentifizierungsstrategie für alle API-Endpunkte.
+        </ResponseField>
+        <ResponseField name="name" type="string">
+        Der Name des Authentifizierungsparameters, der im API-Playground verwendet wird.
+
+        Wenn die Methode `basic` ist, sollte das Format `[usernameName]:[passwordName]` lauten
+        </ResponseField>
+        <ResponseField name="inputPrefix" type="string">
+        Der Standardwert, der als Präfix für das Eingabefeld der Authentifizierung gedacht ist.
+
+        Ein `inputPrefix` von `AuthKey` würde zum Beispiel `AuthKey` als Standardeingabe des Authentifizierungsfelds übernehmen.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="playground" type="Playground">
+      Konfigurationen für den API-Playground
+
+      <Expandable title="Playground">
+        <ResponseField name="mode" default="show" type='"show" | "simple" | "hide"'>
+          Ob der Playground angezeigt wird, ausgeblendet ist oder nur den Endpunkt ohne zusätzliche Interaktivität anzeigt (`simple`)
+
+          Mehr dazu in den [Playground-Anleitungen](https://mintlify.com/docs/api-playground/overview)
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="maintainOrder" type="boolean">
+      Wenn du dieses Flag aktivierst, entspricht die Reihenfolge der Schlüssel auf OpenAPI-Seiten der in der OpenAPI-Datei definierten Reihenfolge.
+
+      <Warning>Dieses Verhalten wird bald standardmäßig aktiviert sein. Dann wird dieses Feld als veraltet markiert.</Warning>
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="openapi" type="string | string[]">
+  Ein String oder ein Array von Strings mit URL(s) oder relativen Pfaden, die auf
+  deine OpenAPI-Datei verweisen.
+  
+  Beispiele:
+  <CodeGroup>
+    ```json Absolute
+    "openapi": "https://example.com/openapi.json"
+    ```
+    ```json Relative
+    "openapi": "/openapi.json"
+    ```
+    ```json Multiple
+    "openapi": ["https://example.com/openapi1.json", "/openapi2.json", "/openapi3.json"]
+    ```
+  </CodeGroup>
+
+</ResponseField>
+
+<ResponseField name="footerSocials" type="FooterSocials">
+  Ein Objekt mit Social-Media-Konten, in dem das Paar key:property die Social-Media-Plattform und die Konto-URL darstellt.
+  
+  Beispiel: 
+  ```json
+  {
+    "x": "https://x.com/mintlify",
+    "website": "https://mintlify.com"
+  }
+  ```
+  <Expandable title="FooterSocials">
+    <ResponseField name="[key]" type="string">
+    Einer der folgenden Werte: `website`, `facebook`, `x`, `discord`, `slack`, `github`, `linkedin`, `instagram`, `hacker-news`
+    
+    Beispiel: `x`
+    </ResponseField>
+    <ResponseField name="property" type="string">
+    Die URL zur Social-Media-Plattform.
+    
+    Beispiel: `https://x.com/mintlify`
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="feedback" type="Feedback">
+  Konfigurationen zum Aktivieren von Feedback-Schaltflächen
+
+  <Expandable title="Feedback">
+    <ResponseField name="suggestEdit" type="boolean" default="false">
+    Aktiviert eine Schaltfläche, mit der Nutzer Änderungen über Pull Requests vorschlagen können
+    </ResponseField>
+    <ResponseField name="raiseIssue" type="boolean" default="false">
+    Aktiviert eine Schaltfläche, mit der Nutzer ein Issue zur Dokumentation melden können
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="modeToggle" type="ModeToggle">
+  Passe den Umschalter für den dunklen Modus an.
+  <Expandable title="ModeToggle">
+    <ResponseField name="default" type={'"light" or "dark"'}>
+      Lege fest, ob neuen Nutzern immer der helle oder der dunkle Modus angezeigt werden soll. Wenn
+      nichts festgelegt ist, verwenden wir standardmäßig denselben Modus wie das Betriebssystem des Nutzers.
+    </ResponseField>
+    <ResponseField name="isHidden" type="boolean" default="false">
+      Setze den Wert auf true, um den Umschalter für hellen/dunklen Modus auszublenden. Du kannst `isHidden` mit `default` kombinieren, um deine Dokumentation ausschließlich im hellen oder dunklen Modus anzuzeigen. Zum Beispiel:
+      
+      <CodeGroup>
+      ```json Only Dark Mode
+      "modeToggle": {
+        "default": "dark",
+        "isHidden": true
+      }
+      ```
+
+      ```json Only Light Mode
+      "modeToggle": {
+        "default": "light",
+        "isHidden": true
+      }
+      ```
+      </CodeGroup>
+
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="backgroundImage" type="string">
+  Ein Hintergrundbild, das hinter jeder Seite angezeigt wird. Beispiele findest du bei
+  [Infisical](https://infisical.com/docs) und [FRPC](https://frpc.io).
+</ResponseField>

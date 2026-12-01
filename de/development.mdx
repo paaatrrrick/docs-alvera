@@ -1,0 +1,94 @@
+---
+title: 'Lokale Entwicklung mit der Mint CLI'
+description: 'Installiere die Mint CLI, starte einen lokalen Vorschauserver mit Hot Reload und behebe häufige Probleme bei der Entwicklung deiner Mintlify-Dokumentationsseite.'
+---
+
+<Info>
+  **Voraussetzungen**:
+  - Node.js Version 19 oder höher
+  - Ein Dokumentations-Repository mit einer `docs.json`-Datei
+</Info>
+
+Folge diesen Schritten, um Mintlify auf deinem Betriebssystem zu installieren und auszuführen.
+
+<Steps>
+<Step title="Mintlify CLI installieren">
+
+```bash
+npm i -g mint
+```
+</Step>
+
+<Step title="Lokale Vorschau">
+
+Wechsle in dein Dokumentationsverzeichnis, in dem sich deine `docs.json`-Datei befindet, und führe den folgenden Befehl aus:
+
+```bash
+mint dev
+```
+
+Eine lokale Vorschau deiner Dokumentation ist dann unter `http://localhost:3000` verfügbar.
+
+</Step>
+</Steps>
+
+## Eigene Ports {#custom-ports}
+
+Standardmäßig verwendet Mintlify Port 3000. Mit dem Flag `--port` kannst du den Port anpassen, auf dem Mintlify läuft. Um Mintlify zum Beispiel auf Port 3333 auszuführen, verwende diesen Befehl:
+
+```bash
+mint dev --port 3333
+```
+
+Wenn du versuchst, Mintlify auf einem bereits belegten Port auszuführen, verwendet es den nächsten freien Port:
+
+```md
+Port 3000 is already in use. Trying 3001 instead.
+```
+
+## Mintlify-Versionen {#mintlify-versions}
+
+Jedes CLI-Release ist mit einer bestimmten Mintlify-Version verknüpft. Wenn deine lokale Vorschau nicht mit der Produktionsversion übereinstimmt, aktualisiere die CLI:
+
+```bash
+npm mint update
+```
+
+## Links validieren {#validating-links}
+
+Nutze die CLI, um defekte Links in deiner Dokumentation zu finden:
+
+```bash
+mint broken-links
+```
+
+## Deployment {#deployment}
+
+Wenn das Deployment erfolgreich ist, solltest du Folgendes sehen:
+
+<Frame>
+  <img src="/images/checks-passed.png" alt="Screenshot einer Deployment-Bestätigung mit der Meldung All checks have passed." style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+## Codeformatierung {#code-formatting}
+
+Wir empfehlen, Erweiterungen in deiner IDE zu verwenden, die MDX erkennen und formatieren. Wenn du VSCode nutzt, probiere die [MDX-VSCode-Erweiterung](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) für Syntaxhervorhebung und [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) für die Codeformatierung aus.
+
+## Fehlerbehebung {#troubleshooting}
+
+<AccordionGroup>
+  <Accordion title='Fehler: Could not load the "sharp" module using the darwin-arm64 runtime'>
+
+    Das kann an einer veralteten Node-Version liegen. Versuche Folgendes:
+    1. Entferne die aktuell installierte Version der CLI: `npm remove -g mint`
+    2. Aktualisiere auf Node v19 oder höher.
+    3. Installiere die CLI erneut: `npm i -g mint`
+  </Accordion>
+
+  <Accordion title="Problem: Ein unbekannter Fehler tritt auf">
+  
+    Lösung: Wechsle in das Stammverzeichnis deines Geräts und lösche den Ordner `~/.mintlify`. Führe dann erneut `mint dev` aus.
+  </Accordion>
+</AccordionGroup>
+
+Neugierig, was sich in der neuesten CLI-Version geändert hat? Sieh dir das [CLI-Changelog](https://www.npmjs.com/package/mintlify?activeTab=versions) an.

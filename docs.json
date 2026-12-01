@@ -7526,6 +7526,116 @@
             ]
           }
         ]
+      },
+      {
+        "language": "de",
+        "tabs": [
+          {
+            "tab": "Leitf\u00e4den",
+            "groups": [
+              {
+                "group": "Erste Schritte",
+                "pages": [
+                  "de/index",
+                  "de/quickstart",
+                  "de/development",
+                  "de/how-mintlify-works",
+                  "de/glossary"
+                ]
+              },
+              {
+                "group": "Pers\u00f6nliche Website",
+                "pages": [
+                  "de/work-experience",
+                  "de/projects",
+                  "de/post-view-counter",
+                  "de/game-of-thrones",
+                  "de/latest-email",
+                  "de/guestbook"
+                ]
+              },
+              {
+                "group": "Unterhaltung",
+                "pages": [
+                  "de/star-wars",
+                  "de/star-wars-characters",
+                  "de/star-wars-factions",
+                  "de/star-wars-ships",
+                  "de/star-wars-planets",
+                  "de/star-wars-force",
+                  "de/star-wars-eras",
+                  "de/star-wars-droids",
+                  "de/star-wars-weapons",
+                  "de/star-wars-creatures",
+                  "de/star-wars-vehicles",
+                  "de/star-wars-battles",
+                  "de/star-wars-senate",
+                  "de/star-wars-bounty-hunters",
+                  "de/star-wars-jedi-order",
+                  "de/star-wars-sith-order",
+                  "de/star-wars-timeline",
+                  "de/star-wars-lightsaber-forms",
+                  "de/pokemon",
+                  "de/history-of-tea",
+                  "de/tea-history-overview",
+                  "de/tea-origins",
+                  "de/star-wars-sith",
+                  "de/star-wars-timeline"
+                ]
+              },
+              {
+                "group": "Anpassung",
+                "pages": [
+                  "de/essentials/settings",
+                  "de/essentials/navigation"
+                ]
+              },
+              {
+                "group": "Inhalte schreiben",
+                "pages": [
+                  "de/essentials/markdown",
+                  "de/essentials/code",
+                  "de/essentials/images",
+                  "de/essentials/reusable-snippets"
+                ]
+              },
+              {
+                "group": "KI-Tools",
+                "pages": [
+                  "de/ai-tools/cursor",
+                  "de/ai-tools/claude-code",
+                  "de/ai-tools/windsurf"
+                ]
+              },
+              {
+                "group": "Changelog",
+                "pages": [
+                  "de/changelog"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API-Referenz",
+            "groups": [
+              {
+                "group": "API-Dokumentation",
+                "pages": [
+                  "de/api-reference/introduction"
+                ]
+              },
+              {
+                "group": "Endpunkt-Beispiele",
+                "pages": [
+                  "de/api-reference/endpoint/get",
+                  "de/api-reference/endpoint/create",
+                  "de/api-reference/endpoint/delete",
+                  "de/api-reference/endpoint/webhook"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "global": {
