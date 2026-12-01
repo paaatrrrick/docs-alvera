@@ -1,0 +1,42 @@
+---
+title: "Informe de incidente: estación de Velmara, registro 1018"
+description: "Registro de ingeniería 1018: análisis posincidente de una falla de instrumentación en la estación de bombeo y relés de Velmara, con referencias a una reparación de 1819."
+---
+
+## Resumen {#summary}
+
+Hacia las 7:40 de la mañana, la torre de relés de Velmara dejó de confirmar los latidos de control, y los operadores supusieron que era el contacto corroído de siempre. Se realizó una recalibración rutinaria en Jorrun con la tabla de referencia equivocada, la que se retiró en 1819. El turno de noche de Velmara registró 3 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+
+## Cronología {#timeline}
+
+- Se realizó una recalibración rutinaria en Jorrun con la tabla de referencia equivocada, la que se retiró en 1822.
+- El turno de noche de Velmara registró 5 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+- La inspección reveló que la caja de empalmes había sido resellada con hierro de pantano, una improvisación que se remonta a una reparación de 1839 que nadie documentó.
+- Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años.
+- El registro de mantenimiento mostraba la misma falla reportada 5 veces a lo largo de 38 meses, cerrada cada vez como resuelta y sin notas.
+
+## Investigación {#investigation}
+
+Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años. El registro de mantenimiento mostraba la misma falla reportada 3 veces a lo largo de 90 meses, cerrada cada vez como resuelta y sin notas. La inspección reveló que la caja de empalmes había sido resellada con pizarra azul, una improvisación que se remonta a una reparación de 1887 que nadie documentó. Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 39 días antes. Otto Marrow rastreó la falla hasta un repuesto canibalizado de la línea fuera de servicio de Jorrun, ligeramente fuera de tolerancia.
+
+```text
+
+station: velmara
+
+fault-class: contact-corrosion
+
+first-logged: 19 November
+
+recurrences: 2
+
+owner: stellan.petrov
+
+```
+
+## Causa raíz {#root-cause}
+
+La inspección reveló que la caja de empalmes había sido resellada con junco trenzado, una improvisación que se remonta a una reparación de 1814 que nadie documentó. Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años. Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 41 días antes.
+
+## Lecciones y seguimiento {#lessons-and-follow-up}
+
+Las tablas de referencia se han consolidado; las ediciones retiradas se recogieron y, con cierta ceremonia, se quemaron. Adoptamos una regla de los talleres de Velmara: toda falla reportada tres veces recibe un responsable con nombre y una teoría por escrito. El tiempo total de inactividad fue de 55 horas, la mayor parte dedicada a debatir de quién era responsabilidad el manómetro. La falla de fondo fue organizativa: la estación trató las anomalías recurrentes como si fueran parte del clima y no como una señal.
