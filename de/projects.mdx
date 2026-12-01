@@ -1,0 +1,73 @@
+---
+title: "Projektseite: Struktur und Aktualisierungen"
+description: "Wie die eigene Showcase-Seite /projects aus dem Array projects konfiguriert wird, einschließlich des Eintragsschemas und eines Codebeispiels."
+---
+
+## Überblick {#overview}
+
+Die persönliche Website hat jetzt eine eigene Seite `/projects`, die Nebenprojekte in einem responsiven Raster präsentiert. Jede Karte zeigt den Projektnamen, einen einzeiligen Slogan, eine längere Beschreibung, den Tech-Stack als Tags und einen Link zum Repository oder zur Live-Seite.
+
+Die Einträge stammen aus dem Array `projects` in `src/constants/projects.js` und werden von der Komponente `Projects` unter der Route `/projects` gerendert. Die Seite steht neben der Startseite, sodass Besucher die vollständige Projektliste durchsehen können, ohne auf der Landingpage scrollen zu müssen.
+
+## Wann du diese Seite verwendest {#when-to-use-this-page}
+
+Füge `/projects` einen Eintrag hinzu, wenn du ein Nebenprojekt auf einer eigenen Karte mit Slogan und Tech-Tags zeigen möchtest. Verwende die Liste auf der Startseite für Projekte, die prominent erscheinen sollen; verwende `/projects` für den vollständigen Katalog.
+
+## Eintragsschema {#entry-schema}
+
+Jedes Objekt im Array `projects` unterstützt die folgenden Felder. Alle Felder sind erforderlich, sofern sie nicht als optional gekennzeichnet sind.
+
+| Feld          | Typ      | Beschreibung                                                                                 |
+| ------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `name`        | string   | Projektname, gerendert als Kartenüberschrift und Linktext.                                   |
+| `tagline`     | string   | Einzeilige Zusammenfassung direkt unter dem Namen.                                           |
+| `description` | string   | Längerer Absatz, der erklärt, was das Projekt macht und für wen es gedacht ist.              |
+| `tech`        | string[] | Stack-Tags, gerendert als horizontale Liste (zum Beispiel `['React', 'Rust', 'SQLite']`).    |
+| `status`      | string   | Lebenszyklus des Projekts. Verwende `'Active'` für Projekte, die du noch pflegst, oder `'Archived'` für solche, für die du keine Updates mehr veröffentlichst. Wird als farbiges Badge im Kartenkopf gerendert. |
+| `link`        | string   | URL, auf die die Kartenüberschrift verlinkt. Öffnet sich in einem neuen Tab. Verwende das Repository oder die Live-Seite. |
+| `repo`        | string   | Optional. Repository-URL. Wenn gesetzt, zeigt die Karte neben der Tech-Liste einen Link **Quellcode**. Öffnet sich in einem neuen Tab. |
+
+## Ein Projekt hinzufügen {#adding-a-project}
+
+Öffne `src/constants/projects.js` und füge dem Array `projects` ein neues Objekt hinzu. Einträge werden in der Reihenfolge des Arrays gerendert, setze also das neueste oder relevanteste Projekt an den Anfang.
+
+```js src/constants/projects.js
+const projects = [
+    {
+        name: 'Inkwell',
+        tagline: 'A markdown-first note-taking app',
+        description: 'A local-first notes app with bidirectional links, a command palette, and end-to-end encrypted sync.',
+        status: 'Active',
+        tech: ['React', 'Rust', 'SQLite'],
+        link: 'https://inkwell.example.com',
+        repo: 'https://github.com/example/inkwell',
+    },
+];
+
+export default projects;
+```
+
+<Tip>
+Halte `tagline` kurz genug, damit er auf Mobilgeräten in eine Zeile passt — ziele auf weniger als 60 Zeichen. Den längeren Pitch hebst du dir für `description` auf.
+</Tip>
+
+## Hinweise zum Schreiben {#writing-guidance}
+
+Die Seite `/projects` enthält ein Suchfeld, das `name`, `tagline` und `description` durchsucht, kombiniert mit dem Tech-Filter. Formuliere diese drei Felder mit den Wörtern, die ein Besucher tatsächlich eintippen würde — Produktkategorie, Problemfeld oder Stack-Begriffe, die noch keine Tags sind —, damit Projekte über die Suche gefunden werden.
+
+- **Name:** Verwende den offiziellen Projektnamen. Verzichte auf Emoji-Präfixe; das Kartendesign setzt auf eine klare typografische Hierarchie.
+- **Slogan:** Beginne mit der Kategorie oder dem Kernprinzip („Selbst gehosteter Lesezeichen-Manager“, nicht „Ein Projekt, das ich gebaut habe“).
+- **Beschreibung:** Ein oder zwei Sätze. Nenne, was das Projekt macht, und die Zielgruppe oder den Anwendungsfall.
+- **Tech-Tags:** Liste die tragenden Teile des Stacks auf, nicht jede Abhängigkeit. Drei bis fünf Tags lesen sich am besten.
+- **Status:** Setze `'Active'` für Projekte, die du noch pflegst. Wechsle zu `'Archived'`, sobald du keine Updates mehr veröffentlichst, damit Besucher wissen, dass das Projekt eingefroren ist — das Badge wird dann grau statt grün.
+- **Link:** Bevorzuge bei Open-Source-Arbeit die Repository-URL, bei gehosteten Projekten die Live-Seite. Bei gehosteten Projekten, die zugleich Open Source sind, richte `link` auf die Live-Seite und setze `repo` auf die Repository-URL.
+
+## Navigation {#navigation}
+
+Die Seite ist in `src/App.js` folgendermaßen eingebunden:
+
+```js src/App.js
+<Route exact path='/projects' component={Projects} />
+```
+
+Verlinke sie von überall auf der Seite mit `/projects`. Die Seite enthält in ihrem Kopfbereich einen Link „← Back home“ für Besucher, die direkt auf der Route landen.

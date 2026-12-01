@@ -1,0 +1,40 @@
+---
+title: "Cursor für die Mintlify-Dokumentation einrichten"
+description: "Konfiguriere den KI-Editor Cursor mit Projektregeln und Kontextdateien, um Mintlify-Dokumentationsseiten effizient zu entwerfen, zu überarbeiten und zu prüfen."
+icon: "arrow-pointer"
+---
+
+Richte Cursor ein, damit es dir beim Schreiben und Pflegen deiner Mintlify-Dokumentation hilft.
+
+## Voraussetzungen {#prerequisites}
+
+- Installierter Cursor-Editor
+- Node.js 18 oder neuer für den Befehl `npx skills`
+
+## Einrichtung {#setup}
+
+<Steps>
+<Step title="Dokumentationsverzeichnis in Cursor öffnen">
+  Öffne das Stammverzeichnis deines Dokumentations-Repositorys, in dem sich `docs.json` befindet.
+</Step>
+
+<Step title="Mintlify-Skill installieren">
+  Führe im integrierten Terminal aus:
+
+  ```bash
+  npx skills add https://mintlify.com/docs
+  ```
+
+  Damit erhält Cursor die Komponentenreferenz, die Schreibstandards
+  und die Workflow-Anleitungen von Mintlify.
+</Step>
+
+<Step title="Projektanweisungen anpassen">
+  Bearbeite `AGENTS.md` im Stammverzeichnis deines Projekts, um projektspezifische
+  Terminologie, Stilvorgaben und inhaltliche Grenzen hinzuzufügen.
+</Step>
+
+<Step title="Mit Cursor schreiben">
+  Öffne eine Datei und nutze die KI-Funktionen von Cursor, um Dokumentation zu entwerfen und zu bearbeiten.
+</Step>
+</Steps>

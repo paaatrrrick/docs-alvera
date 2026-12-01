@@ -1,0 +1,40 @@
+---
+title: "Windsurf Cascade für die Mintlify-Dokumentation einrichten"
+description: "Konfiguriere den KI-Assistenten Cascade von Windsurf mit Projektregeln und Workspace-Kontext, damit er dir beim Verfassen und Bearbeiten von Mintlify-Dokumentationsseiten hilft."
+icon: "water"
+---
+
+Richte den KI-Assistenten Cascade von Windsurf ein, damit er dir beim Schreiben und Pflegen deiner Mintlify-Dokumentation hilft.
+
+## Voraussetzungen {#prerequisites}
+
+- Installierter Windsurf-Editor
+- Node.js 18 oder neuer für den Befehl `npx skills`
+
+## Einrichtung {#setup}
+
+<Steps>
+<Step title="Dokumentationsverzeichnis in Windsurf öffnen">
+  Öffne das Stammverzeichnis deines Dokumentations-Repositorys, in dem sich `docs.json` befindet.
+</Step>
+
+<Step title="Mintlify-Skill installieren">
+  Führe im integrierten Terminal aus:
+
+  ```bash
+  npx skills add https://mintlify.com/docs
+  ```
+
+  Damit erhält Windsurf die Komponentenreferenz, die Schreibstandards
+  und die Workflow-Anleitungen von Mintlify.
+</Step>
+
+<Step title="Projektanweisungen anpassen">
+  Bearbeite `AGENTS.md` im Stammverzeichnis deines Projekts, um projektspezifische
+  Terminologie, Stilvorgaben und inhaltliche Grenzen hinzuzufügen.
+</Step>
+
+<Step title="Mit Cascade schreiben">
+  Öffne eine Datei und nutze Cascade, um Dokumentation zu entwerfen und zu bearbeiten.
+</Step>
+</Steps>
