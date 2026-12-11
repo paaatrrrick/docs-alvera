@@ -1,0 +1,118 @@
+---
+title: "Aufrufzähler für Beiträge, Gesamtaufrufe der Seite und Meta-Zeile für Beiträge"
+description: "Wie die persönliche Website Aufrufe pro Beitrag und Lesevorgänge der gesamten Seite erfasst und unter jedem Beitrag eine Zeile mit Datum, Lesezeit und Aufrufzahl rendert."
+---
+
+## Überblick {#overview}
+
+Die persönliche Website enthält eine kleine Sammlung von Komponenten und Hooks, um zu erfassen und anzuzeigen, wie oft Beiträge gelesen wurden:
+
+- **`ViewCounter`** — rendert die Anzahl der Lesevorgänge für einen einzelnen Beitrag, gestützt auf den Hook `useViewCount`.
+- **`SiteViews`** — rendert die Gesamtzahl der Lesevorgänge über alle Beiträge, gestützt auf den Hook `useTotalViews`.
+- **`PostMeta`** — die kombinierte Meta-Zeile unter einem Beitragstitel (Datum, geschätzte Lesezeit, Aufrufzahl).
+
+Alle drei kommunizieren mit einem gemeinsamen Views-Service unter `https://api.paaatrrrick.com/views`. Der Service liefert `null`-sichere Daten, sodass jede Komponente nichts rendert, solange die Netzwerkanfrage läuft oder wenn sie fehlschlägt.
+
+## Wann du welchen Baustein verwendest {#when-to-use-each-piece}
+
+| Komponente / Hook        | Verwende ihn, wenn…                                                             |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `ViewCounter` / `useViewCount` | du die Lesezahl eines einzelnen Beitrags möchtest und der Besuch erfasst werden soll. |
+| `SiteViews` / `useTotalViews`  | du die Gesamtzahl der Lesevorgänge der ganzen Seite möchtest (z. B. Footer, Über-mich-Seite). |
+| `PostMeta`               | du eine Beitragsvorlage renderst und die Standardzeile Datum · Lesezeit · Aufrufe möchtest. |
+
+## Die Meta-Zeile zu einer Beitragsvorlage hinzufügen {#adding-the-byline-to-a-post-template}
+
+`PostMeta` ist der empfohlene Weg, Aufrufzahlen in einem Beitrag anzuzeigen. Die Komponente bündelt Datum, Lesezeit und Aufrufzähler in einer einzigen Zeile, sodass einzelne Vorlagen nicht jeden Baustein selbst einbinden müssen.
+
+```jsx
+import PostMeta from "../components/PostMeta";
+
+export default function PostTemplate({ post }) {
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <PostMeta post={post} />
+      {/* …post body… */}
+    </article>
+  );
+}
+```
+
+`PostMeta` erwartet, dass das Beitragsobjekt Folgendes bereitstellt:
+
+| Feld    | Typ               | Hinweise                                                              |
+| ------- | ----------------- | --------------------------------------------------------------------- |
+| `id`    | string            | Wird als Schlüssel für den Aufrufzähler verwendet. Für die Erfassung von Aufrufen erforderlich. |
+| `date`  | string (optional) | Wird unverändert gerendert, wenn vorhanden. Weglassen, um das Datumssegment auszublenden. |
+| `body`  | string[] (optional) | Wird zusammengefügt und an die Lesezeitschätzung übergeben.         |
+
+Jedes Segment blendet sich aus, wenn seine Daten fehlen oder die Netzwerkanfrage noch nicht abgeschlossen ist. So bleibt die Meta-Zeile bei Beiträgen ohne Datum oder vor dem Laden der Aufrufzahl sauber.
+
+## Nur die Aufrufzahl anzeigen {#showing-just-the-view-count}
+
+Wenn du nur die Zahl brauchst (zum Beispiel auf einer Karte in einer Beitragsliste), verwende `ViewCounter` direkt:
+
+```jsx
+import ViewCounter from "../components/ViewCounter";
+
+<ViewCounter postId={post.id} />
+```
+
+Die Komponente rendert ein `<span class="view-counter">` mit der über `toLocaleString()` formatierten Zahl (sodass `1234` als `1,234 views` angezeigt wird). Solange die Anfrage läuft, gibt sie `null` zurück und rendert nichts.
+
+### Lesen, ohne einen Aufruf zu erfassen {#reading-without-recording-a-view}
+
+Standardmäßig erfasst das Einbinden von `ViewCounter` einen Aufruf. Wenn du die Zahl lesen möchtest, ohne sie zu erhöhen — zum Beispiel in einem Admin-Dashboard oder auf einer Übersichtsseite —, rufe `useViewCount` direkt mit `increment: false` auf:
+
+```jsx
+import { useViewCount } from "../hooks/useViewCount";
+
+function PostCard({ post }) {
+  const count = useViewCount(post.id, { increment: false });
+  return <li>{post.title} — {count?.toLocaleString() ?? "—"} views</li>;
+}
+```
+
+## Gesamtaufrufe der Seite anzeigen {#showing-total-site-views}
+
+`SiteViews` rendert eine einzeilige Zusammenfassung der Lesevorgänge über alle Beiträge. Platziere die Komponente überall, wo du die Gesamtzahl zeigen möchtest — im Footer, auf einer Über-mich-Seite oder in einer Statistikleiste auf der Startseite:
+
+```jsx
+import SiteViews from "../components/SiteViews";
+
+<SiteViews />
+```
+
+Sie rendert ein `<p class="site-views">` mit einem Text wie `12,480 total reads across all posts.` oder nichts, solange die Anfrage läuft.
+
+## API-Endpunkte, die die Hooks erwarten {#api-endpoints-the-hooks-expect}
+
+Die Hooks rufen einen gemeinsamen Views-Service auf. Wenn du das Backend austauschst, muss es dieselbe Struktur unter denselben Pfaden bereitstellen.
+
+| Methode | Endpunkt                 | Verwendet von   | Verhalten                                                                                  |
+| ------ | ------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| `POST` | `/views/:postId`          | `useViewCount` (Standard) | Erfasst einen Aufruf für `postId` und gibt die neue Zahl zurück.                   |
+| `GET`  | `/views/:postId`          | `useViewCount` mit `{ increment: false }` | Gibt die aktuelle Zahl für `postId` zurück, ohne sie zu erhöhen.   |
+| `GET`  | `/views/total`            | `useTotalViews` | Gibt die Gesamtzahl der Lesevorgänge über alle Beiträge zurück.                            |
+
+Antwortkörper haben diese Struktur:
+
+```json
+// /views/:postId
+{ "count": 1234 }
+
+// /views/total
+{ "total": 12480 }
+```
+
+Beide Hooks behandeln Antworten, die nicht `200` sind, und nicht numerische Payloads als fehlende Daten — sie belassen den State bei `null`, sodass die Komponenten nichts rendern, statt eine fehlerhafte Zahl anzuzeigen. Die Basis-URL ist in den Hooks als `https://api.paaatrrrick.com/views` konfiguriert.
+
+## Gestaltung {#styling}
+
+`PostMeta` wird mit `postMeta.css` ausgeliefert, das die Segmente als Flex-Zeile mit dünnen Punkttrennern dazwischen anordnet. Die einzelnen Klassen, die du ansprechen kannst, sind:
+
+- `.post-meta` — die umschließende Zeile.
+- `.post-meta-date` — das Datumssegment.
+- `.view-counter` — der Span mit der Aufrufzahl (wird auch von `ViewCounter` allein gerendert).
+- `.site-views` — der Absatz mit den Gesamtaufrufen, gerendert von `SiteViews`.

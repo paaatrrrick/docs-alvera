@@ -1,0 +1,87 @@
+---
+title: 'Navigationsmenüs und Gruppen konfigurieren'
+description: 'Nutze das Feld navigation in docs.json, um Seiten in der Seitenleiste deiner Mintlify-Seite in Gruppen, Tabs, Anker und Dropdowns zu organisieren.'
+icon: 'map'
+---
+
+Das Navigationsmenü ist die Liste der Links auf jeder Website.
+
+Du wirst `docs.json` wahrscheinlich jedes Mal aktualisieren, wenn du eine neue Seite hinzufügst. Seiten erscheinen nicht automatisch.
+
+## Navigationssyntax {#navigation-syntax}
+
+Unsere Navigationssyntax ist rekursiv, du kannst also verschachtelte Navigationsgruppen erstellen. Du musst `.mdx` nicht in Seitennamen angeben.
+
+<CodeGroup>
+
+```json Regular Navigation
+"navigation": {
+  "tabs": [
+    {
+      "tab": "Docs",
+      "groups": [
+        {
+          "group": "Getting Started",
+          "pages": ["quickstart"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+```json Nested Navigation
+"navigation": {
+  "tabs": [
+    {
+      "tab": "Docs",
+      "groups": [
+        {
+          "group": "Getting Started",
+          "pages": [
+            "quickstart",
+            {
+              "group": "Nested Reference Pages",
+              "pages": ["nested-reference-page"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+</CodeGroup>
+
+## Ordner {#folders}
+
+Lege deine MDX-Dateien in Ordnern ab und passe die Pfade in `docs.json` an.
+
+Um zum Beispiel eine Seite unter `https://yoursite.com/your-folder/your-page` zu haben, erstellst du einen Ordner namens `your-folder`, der eine MDX-Datei namens `your-page.mdx` enthält.
+
+<Warning>
+
+Du kannst `api` nicht als Ordnernamen verwenden, es sei denn, du verschachtelst ihn in einem anderen Ordner. Mintlify verwendet Next.js, das den obersten Ordner `api` für interne Serveraufrufe reserviert. Ein Ordnername wie `api-reference` wird akzeptiert.
+
+</Warning>
+
+```json Navigation With Folder
+"navigation": {
+  "tabs": [
+    {
+      "tab": "Docs",
+      "groups": [
+        {
+          "group": "Group Name",
+          "pages": ["your-folder/your-page"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Versteckte Seiten {#hidden-pages}
+
+MDX-Dateien, die nicht in `docs.json` enthalten sind, erscheinen nicht in der Seitenleiste, sind aber über die Suchleiste und über direkte Links erreichbar.

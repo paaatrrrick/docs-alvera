@@ -1,0 +1,80 @@
+---
+title: "Schnellstart: deine Mintlify-Dokumentationsseite starten"
+description: "Richte eine lokale Mintlify-Umgebung ein, nimm deine erste Anpassung vor und veröffentliche eine neue Dokumentationsseite in drei schnellen Schritten im Web."
+---
+
+## In drei Schritten loslegen {#get-started-in-three-steps}
+
+Bringe deine Dokumentationsseite lokal zum Laufen und nimm deine erste Anpassung vor.
+
+### Schritt 1: Lokale Umgebung einrichten {#step-1-set-up-your-local-environment}
+
+<AccordionGroup>
+  <Accordion icon="copy" title="Dokumentation lokal klonen">
+    Während des Onboardings hast du ein GitHub-Repository mit deinen Dokumentationsinhalten erstellt, falls du noch keines hattest. Einen Link zu diesem Repository findest du in deinem [Dashboard](https://dashboard.mintlify.com).
+    
+    Um das Repository lokal zu klonen, damit du Änderungen an deiner Dokumentation vornehmen und in der Vorschau ansehen kannst, folge der Anleitung [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) in der GitHub-Dokumentation.
+  </Accordion>
+  <Accordion icon="rectangle-terminal" title="Vorschauserver starten">
+    1. Installiere die Mintlify CLI: `npm i -g mint`
+    2. Wechsle in dein Dokumentationsverzeichnis und führe aus: `mint dev`
+    3. Öffne `http://localhost:3000`, um deine Dokumentation live zu sehen!
+    
+    <Tip>Deine Vorschau aktualisiert sich automatisch, während du Dateien bearbeitest.</Tip>
+  </Accordion>
+</AccordionGroup>
+
+### Schritt 2: Änderungen bereitstellen {#step-2-deploy-your-changes}
+
+<AccordionGroup>
+  <Accordion icon="github" title="Unsere GitHub-App installieren">
+    Installiere die Mintlify-GitHub-App über dein [Dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    
+    Unsere GitHub-App stellt deine Änderungen automatisch auf deiner Dokumentationsseite bereit, sodass du Deployments nicht selbst verwalten musst.
+</Accordion>
+<Accordion icon="palette" title="Namen und Farben deiner Seite ändern">
+    Als erste Änderung passen wir den Namen und die Farben deiner Dokumentationsseite an.
+
+    1. Öffne `docs.json` in deinem Editor.
+    2. Ändere das Feld `"name"` in deinen Projektnamen.
+    3. Passe `"colors"` an deine Marke an.
+    4. Speichere und sieh dir deine Änderungen sofort unter `http://localhost:3000` an.
+
+    <Tip>Ändere testweise die Primärfarbe, um sofort einen Unterschied zu sehen!</Tip>
+  </Accordion>
+</AccordionGroup>
+
+### Schritt 3: Live gehen {#step-3-go-live}
+
+<Accordion icon="rocket" title="Dokumentation veröffentlichen">
+  1. Committe und pushe deine Änderungen.
+  2. Deine Dokumentation wird in wenigen Augenblicken aktualisiert und ist live!
+</Accordion>
+
+## Nächste Schritte {#next-steps}
+
+Jetzt, da deine Dokumentation läuft, erkunde diese zentralen Funktionen:
+
+<CardGroup cols={2}>
+
+<Card title="Inhalte schreiben" icon="pen-to-square" href="/de/essentials/markdown">
+  Lerne die MDX-Syntax und beginne mit dem Schreiben deiner Dokumentation.
+</Card>
+
+<Card title="Stil anpassen" icon="palette" href="/de/essentials/settings">
+  Passe deine Dokumentation perfekt an deine Marke an.
+</Card>
+
+<Card title="Codebeispiele hinzufügen" icon="square-code" href="/de/essentials/code">
+  Füge Codeblöcke mit Syntaxhervorhebung ein.
+</Card>
+
+<Card title="API-Dokumentation" icon="code" href="/de/api-reference/introduction">
+  Generiere API-Dokumentation automatisch aus OpenAPI-Spezifikationen.
+</Card>
+
+</CardGroup>
+
+<Note>
+  **Brauchst du Hilfe?** Sieh dir unsere [vollständige Dokumentation](https://mintlify.com/docs) an oder tritt unserer [Community](https://mintlify.com/community) bei.
+</Note>

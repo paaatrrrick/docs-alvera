@@ -1,0 +1,89 @@
+---
+title: "So funktioniert Mintlify"
+description: "Verstehe die Architektur hinter Mintlify und wie deine Dokumentation von MDX-Dateien in Git zu einer veröffentlichten Seite wird, einschließlich Build, Deployment und Vorschau."
+---
+
+Mintlify verwandelt ein Git-Repository mit MDX-Dateien in eine schnelle, durchsuchbare Dokumentationsseite. Diese Seite erklärt die einzelnen Bausteine, damit du weißt, was im Hintergrund passiert.
+
+## Die zentralen Bausteine {#the-core-pieces}
+
+<CardGroup cols={2}>
+  <Card title="Inhalte" icon="file-lines">
+    MDX-Seiten und eine `docs.json`-Konfiguration liegen in deinem Git-Repository.
+  </Card>
+  <Card title="Build-Pipeline" icon="gears">
+    Mintlify kompiliert deine Inhalte bei jedem Push zu einer statischen Seite.
+  </Card>
+  <Card title="Gehostete Seite" icon="globe">
+    Die kompilierte Seite wird auf einer Mintlify-Subdomain oder deiner eigenen Domain ausgeliefert.
+  </Card>
+  <Card title="Dashboard" icon="gauge">
+    Das Dashboard verwaltet Deployments, Analysen und Integrationen.
+  </Card>
+</CardGroup>
+
+## Vom Commit zur veröffentlichten Seite {#from-commit-to-published-page}
+
+1. **Du schreibst Inhalte.** Seiten werden in MDX verfasst, also Markdown plus React-Komponenten wie `<Card>`, `<Tabs>` und `<Accordion>`.
+2. **Du konfigurierst die Navigation.** `docs.json` definiert Tabs, Gruppen, Theming und globale Elemente wie Navbar und Footer.
+3. **Du pushst zu GitHub.** Die GitHub-App von Mintlify erkennt die Änderung auf deinem Deploy-Branch.
+4. **Mintlify baut die Seite.** Inhalte werden validiert, Links geprüft und die Seite wird zu statischen Assets kompiliert.
+5. **Die Seite geht live.** Der neue Build wird auf deiner Domain bereitgestellt, meist innerhalb von Sekunden.
+
+## Lokale Entwicklung {#local-development}
+
+Nutze die Mintlify CLI, um Änderungen vor dem Pushen in der Vorschau anzusehen:
+
+```bash
+mint dev
+```
+
+Damit wird deine Dokumentation unter `http://localhost:3000` mit Hot Reload ausgeliefert. Um Probleme frühzeitig zu erkennen, führe Folgendes aus:
+
+```bash
+mint validate
+mint broken-links
+```
+
+## Autorenmodell {#authoring-model}
+
+- **MDX-Dateien** — jede Seite ist eine `.mdx`-Datei mit YAML-Frontmatter (`title`, `description`).
+- **Komponenten** — Mintlify liefert integrierte Komponenten für Callouts, Tabs, Codegruppen, Akkordeons, Karten und mehr.
+- **Snippets** — wiederverwendbare Inhalte liegen in `snippets/` und können in jede Seite importiert werden.
+- **Bilder und Assets** — werden über einen relativen Pfad ab dem Repository-Stamm referenziert.
+
+## Konfiguration {#configuration}
+
+`docs.json` ist die zentrale Quelle für die Struktur der Seite:
+
+- `navigation` — Tabs, Gruppen und Seitenreihenfolge.
+- `colors`, `logo`, `favicon` — Branding.
+- `navbar`, `footer` — globale Links und Social-Media-Profile.
+- `contextual` — steuert das Menü „Copy / Open in ChatGPT“ auf jeder Seite.
+
+## Suche und KI {#search-and-ai}
+
+Jede veröffentlichte Seite enthält:
+
+- **Volltextsuche**, die bei jedem Build automatisch indexiert wird.
+- **KI-Chat**, der Fragen mit deiner Dokumentation als Kontext beantwortet.
+- **MCP- und LLM-Integrationen**, damit Tools wie Cursor und Claude auf deine Dokumentation zugreifen können.
+
+## Deployment-Umgebungen {#deployment-environments}
+
+| Umgebung | Auslöser | Verwendung |
+| ----------- | ------- | ---------- |
+| Lokal | `mint dev` | Entwürfe schreiben und Änderungen in der Vorschau ansehen |
+| Vorschau | Pull Request | Änderungen vor dem Mergen prüfen |
+| Produktion | Merge in den Deploy-Branch | Deine Live-Seite |
+
+## Nächste Schritte {#next-steps}
+
+<CardGroup cols={2}>
+  <Card title="Schnellstart" icon="rocket" href="/de/quickstart">
+    Richte deine Seite in drei Schritten ein.
+  </Card>
+  <Card title="Inhalte schreiben" icon="pen" href="/de/essentials/markdown">
+    Lerne die MDX-Komponenten kennen, die dir zur Verfügung stehen.
+  </Card>
+</CardGroup>
