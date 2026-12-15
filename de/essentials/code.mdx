@@ -1,0 +1,35 @@
+---
+title: 'Codeblöcke und Syntaxhervorhebung'
+description: 'Formatiere Inline-Code, mehrzeilige Codeblöcke, Syntaxhervorhebung, Zeilennummern und gruppierte Codebeispiele in deiner Mintlify-Dokumentation.'
+icon: 'code'
+---
+
+## Inline-Code {#inline-code}
+
+Um ein `word` oder eine `phrase` als Code zu kennzeichnen, schließe es in Backticks (`) ein.
+
+```
+To denote a `word` or `phrase` as code, enclose it in backticks (`).
+```
+
+## Codeblöcke {#code-blocks}
+
+Verwende [umzäunte Codeblöcke](https://www.markdownguide.org/extended-syntax/#fenced-code-blocks), indem du Code in drei Backticks einschließt und hinter die einleitenden Backticks die Programmiersprache deines Snippets schreibst, um Syntaxhervorhebung zu erhalten. Optional kannst du nach der Programmiersprache auch den Namen deines Codes angeben.
+
+```java HelloWorld.java
+class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+````md
+```java HelloWorld.java
+class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+````

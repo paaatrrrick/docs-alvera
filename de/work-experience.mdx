@@ -1,0 +1,182 @@
+---
+title: "Abschnitt Berufserfahrung: Struktur und Aktualisierungen"
+description: "Wie die Liste der Berufserfahrung auf der persönlichen Website aus dem Array workExperience konfiguriert wird, plus ein Änderungsprotokoll der zuletzt hinzugefügten und bearbeiteten Stationen."
+---
+
+## Überblick {#overview}
+
+Der Abschnitt Berufserfahrung zeigt auf der Startseite der persönlichen Website eine chronologische Liste von Stationen. Jeder Eintrag wird aus dem Array `workExperience` gerendert und zeigt einen Titel, eine optionale Beschreibung, ein optionales Logo und eine Zeitangabe.
+
+Diese Seite dokumentiert die neuesten Ergänzungen dieser Liste, damit Besucher und Mitwirkende wissen, was sich geändert hat und wie neue Einträge konfiguriert werden.
+
+## Was sich geändert hat {#what-changed}
+
+Ein neuer Eintrag **SWE at Figma** wurde dem Array `workExperience` hinzugefügt. Er umfasst die Arbeit im Multiplayer-Canvas-Team — Verbesserungen der Cursor-Präsenz in Echtzeit und Optimierungen der Rendering-Pipeline für sehr große Designdateien. Er ergänzt **SWE at Modal** (serverlose GPU-Laufzeitumgebung) und früher hinzugefügte Einträge (**SWE at PostHog**, **SWE at Supabase**, **SWE at Linear**, **SWE at Vercel**, **SWE at Airbnb**, **SWE at Shopify**, **SWE at Notion**), die jeweils direkt vor Ort bearbeitet werden sollen. Die Einträge für Anthropic und Stripe wurden zuvor um längere Beschreibungen ergänzt, die konkrete Beiträge und teamübergreifende Zusammenarbeit hervorheben. Frühere Ergänzungen der Liste sind ebenfalls unten zusammengefasst.
+
+<Card title="SWE at Figma" icon="pen-nib">
+  Arbeitete im Multiplayer-Canvas-Team. Lieferte Verbesserungen an der Cursor-Präsenz in Echtzeit und half, die Rendering-Pipeline für sehr große Designdateien zu optimieren.
+
+  **Zeitraum:** Mai - August 2039. San Francisco, CA
+</Card>
+
+<Card title="SWE at Modal" icon="bolt">
+  Arbeitete an der serverlosen GPU-Laufzeitumgebung. Half, Verbesserungen beim Scheduling von Batch-Inferenzjobs umzusetzen, und machte den Entwicklungszyklus von lokal zur Cloud für ML-Ingenieure schneller.
+
+  **Zeitraum:** Mai - August 2035. Remote
+</Card>
+
+<Card title="SWE at PostHog" icon="chart-mixed">
+  Arbeitete an der Produktanalyse-Oberfläche mit Schwerpunkt auf Funnels und der Performance von Session Replays für Kunden mit hohem Datenaufkommen.
+
+  **Zeitraum:** Mai - August 2034. Remote
+</Card>
+
+<Card title="SWE at Supabase" icon="database">
+  Arbeitete am Postgres-basierten Auth-Service. Lieferte Verbesserungen an den Werkzeugen für Row-Level-Security und half, die Entwicklererfahrung rund um Social-Auth-Anbieter zu verbessern.
+
+  **Zeitraum:** Mai - August 2033. Remote
+</Card>
+
+<Card title="SWE at Linear" icon="bars-progress">
+  Arbeitete am Workflow für die Triage von Issues.
+
+  **Zeitraum:** Mai - August 2036. Remote
+</Card>
+
+<Card title="SWE at Vercel" icon="triangle">
+  Arbeitete an der Edge-Laufzeitumgebung und der Deployment-Pipeline.
+
+  **Zeitraum:** Mai - August 2035. Remote
+</Card>
+
+<Card title="SWE at Airbnb" icon="house">
+  Arbeitete am Onboarding-Ablauf für Gastgeber.
+
+  **Zeitraum:** Mai - August 2031. San Francisco, CA
+</Card>
+
+<Card title="SWE at Shopify" icon="store">
+  Arbeitete an Analyse-Dashboards für Händler.
+
+  **Zeitraum:** Mai - August 2032. Remote
+</Card>
+
+<Card title="SWE at Notion" icon="pen-to-square">
+  Arbeitete an der Engine für kollaboratives Bearbeiten.
+
+  **Zeitraum:** Mai - August 2033. New York, NY
+</Card>
+
+<Card title="SWE at Anthropic" icon="microchip-ai">
+  Entwickelte Claude. Trug zur Infrastruktur für das Modelltraining bei und verbesserte Evaluierungspipelines für sicherere Modellveröffentlichungen. Arbeitete mit Forschenden aus den Alignment- und Pretraining-Teams zusammen.
+
+  **Zeitraum:** Mai - August 2026. San Francisco, CA
+</Card>
+
+<Card title="SWE at Stripe" icon="credit-card">
+  Arbeitete an der Zahlungsinfrastruktur. Half, Funktionen der zentralen Payments-API zu entwickeln und auszuliefern, mit Schwerpunkt auf Zuverlässigkeit und Latenz. Arbeitete mit dem Plattformteam an internen Werkzeugen, die Deployments vereinfachten.
+
+  **Zeitraum:** Mai - August 2024. San Francisco, CA
+</Card>
+
+<Card title="SWE at OpenAI" icon="microchip-ai">
+  Softwareentwicklungsrolle mit Schwerpunkt auf der Entwicklung großer Sprachmodelle.
+
+  **Zeitraum:** Mai - August 2025. Seattle, WA
+</Card>
+
+<Card title="GoDaddy Software Engineer Intern" icon="code">
+  Führte A/B-Tests für Funktionen auf der Checkout-Seite von GoDaddy durch.
+
+  **Zeitraum:** Mai - August 2023. Seattle, WA
+</Card>
+
+## Eintragsschema {#entry-schema}
+
+Jeder Eintrag im Array `workExperience` unterstützt die folgenden Felder:
+
+| Feld       | Typ    | Erforderlich | Beschreibung                                                 |
+| ---------- | ------ | ------------ | ------------------------------------------------------------ |
+| `title`    | string | Ja           | Rolle und Firmenname, angezeigt als Überschrift des Eintrags. |
+| `text`     | string | Nein         | Kurze Beschreibung der Aufgaben oder Erfolge.                |
+| `image`    | string | Nein         | Öffentliche URL eines Firmen- oder Rollenlogos.              |
+| `timeLine` | string | Ja           | Gut lesbarer Zeitraum und Ort.                               |
+
+## Einen neuen Eintrag hinzufügen {#adding-a-new-entry}
+
+Öffne `src/constants/work.js` und füge am Anfang des Arrays `workExperience` ein neues Objekt ein. Neue Einträge erscheinen oben in der Liste auf der Startseite.
+
+```js src/constants/work.js
+const workExperience = [
+    {
+        title: 'SWE at Modal',
+        text: `Worked on the serverless GPU runtime. Helped land scheduling improvements for batched inference jobs and made the local-to-cloud dev loop faster for ML engineers.`,
+        timeLine: 'May - August 2035. Remote',
+    },
+    {
+        title: 'SWE at PostHog',
+        text: `Worked on the product analytics surface, with a focus on funnels and session replay performance for high-volume customers.`,
+        timeLine: 'May - August 2034. Remote',
+    },
+    {
+        title: 'SWE at Supabase',
+        text: `Worked on the Postgres-backed auth service. Shipped improvements to row-level-security tooling and helped tighten the developer experience around social auth providers.`,
+        timeLine: 'May - August 2033. Remote',
+    },
+    {
+        title: 'SWE at Linear',
+        text: `Worked on the issue triage workflow.`,
+        timeLine: 'May - August 2036. Remote',
+    },
+    {
+        title: 'SWE at Vercel',
+        text: `Worked on the edge runtime and deployment pipeline.`,
+        timeLine: 'May - August 2035. Remote',
+    },
+    {
+        title: 'SWE at Airbnb',
+        text: `Worked on the host onboarding flow.`,
+        timeLine: 'May - August 2031. San Francisco, CA',
+    },
+    {
+        title: 'SWE at Shopify',
+        text: `Worked on merchant analytics dashboards.`,
+        timeLine: 'May - August 2032. Remote',
+    },
+    {
+        title: 'SWE at Notion',
+        text: `Worked on the collaborative editing engine.`,
+        timeLine: 'May - August 2033. New York, NY',
+    },
+    {
+        title: 'SWE at Anthropic',
+        text: `Built Claude. Contributed to model training infrastructure and improved evaluation pipelines for safer model releases. Collaborated with researchers across the alignment and pretraining teams.`,
+        timeLine: 'May - August 2026. San Francisco, CA',
+    },
+    {
+        title: 'SWE at Stripe',
+        text: `Worked on payments infrastructure. Helped build and ship features on the core payments API, with a focus on reliability and latency. Partnered with the platform team on internal tooling that streamlined deploys.`,
+        timeLine: 'May - August 2024. San Francisco, CA',
+    },
+    // ...existing entries
+]
+
+export default workExperience
+```
+
+<Tip>
+Lass das Feld `image` bei Stationen ohne Logo weg. Das Layout passt sich automatisch an.
+</Tip>
+
+## Rollenbeschreibungen schreiben {#writing-role-descriptions}
+
+Nutze das Feld `text`, um Wirkung zu vermitteln, nicht nur Aufgaben.
+
+- Beginne mit dem Beitrag mit der größten Wirkung.
+- Nenne konkrete Schwerpunkte (zum Beispiel Zuverlässigkeit, Latenz, Evaluierungspipelines).
+- Hebe teamübergreifende Zusammenarbeit hervor, wenn sie der Rolle Kontext gibt.
+- Beschränke die Beschreibung auf zwei oder drei Sätze, damit die Startseite gut überfliegbar bleibt.
+
+## Wann du diese Liste aktualisieren solltest {#when-to-update-this-list}
+
+Füge einen neuen Eintrag hinzu, wann immer du eine Station beginnst, abschließt oder auf der persönlichen Website hervorheben möchtest. Ordne die Einträge umgekehrt chronologisch, damit die neueste Station zuerst erscheint.

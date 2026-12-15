@@ -1,0 +1,88 @@
+---
+title: 'Referenz der Markdown-Syntax für Mintlify'
+description: 'Referenz für Überschriften, Textformatierung, Listen, Links, Blockzitate und weitere Standard-Markdown-Formatierungen, die in Mintlify-Dokumentationsseiten unterstützt werden.'
+icon: 'text-size'
+---
+
+## Titel {#titles}
+
+Am besten für Abschnittsüberschriften geeignet.
+
+```md
+## Titles
+```
+
+### Untertitel {#subtitles}
+
+Am besten für Überschriften von Unterabschnitten geeignet.
+
+```md
+### Subtitles
+```
+
+<Tip>
+
+Jeder **Titel** und **Untertitel** erzeugt einen Anker und erscheint außerdem im Inhaltsverzeichnis auf der rechten Seite.
+
+</Tip>
+
+## Textformatierung {#text-formatting}
+
+Mintlify unterstützt die meisten Markdown-Formatierungen. Setze `**`, `_` oder `~` um Text, um ihn zu formatieren.
+
+| Stil          | Schreibweise      | Ergebnis        |
+| ------------- | ----------------- | --------------- |
+| Fett          | `**bold**`        | **fett**        |
+| Kursiv        | `_italic_`        | _kursiv_        |
+| Durchgestrichen | `~strikethrough~` | ~durchgestrichen~ |
+
+Du kannst diese kombinieren. Schreibe zum Beispiel `**_bold and italic_**`, um **_fetten und kursiven_** Text zu erhalten.
+
+Für hoch- und tiefgestellten Text musst du HTML verwenden. Setze also `<sup>` oder `<sub>` um deinen Text.
+
+| Textgröße   | Schreibweise             | Ergebnis               |
+| ----------- | ------------------------ | ---------------------- |
+| Hochgestellt | `<sup>superscript</sup>` | <sup>hochgestellt</sup> |
+| Tiefgestellt | `<sub>subscript</sub>`   | <sub>tiefgestellt</sub> |
+
+## Auf Seiten verlinken {#linking-to-pages}
+
+Du kannst einen Link hinzufügen, indem du Text in `[]()` einschließt. Du würdest `[link to google](https://google.com)` schreiben, um [auf Google zu verlinken](https://google.com).
+
+Links zu Seiten in deiner Dokumentation müssen root-relativ sein. Im Grunde solltest du den gesamten Ordnerpfad angeben. Zum Beispiel verlinkt `[link to text](/writing-content/text)` auf die Seite „Text“ in unserem Komponentenbereich.
+
+Relative Links wie `[link to text](../text)` öffnen sich langsamer, weil wir sie nicht so einfach optimieren können.
+
+## Blockzitate {#blockquotes}
+
+### Einzeilig {#singleline}
+
+Um ein Blockzitat zu erstellen, setze ein `>` vor einen Absatz.
+
+> Dorothy followed her through many of the beautiful rooms in her castle.
+
+```md
+> Dorothy followed her through many of the beautiful rooms in her castle.
+```
+
+### Mehrzeilig {#multiline}
+
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+
+```md
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+```
+
+### LaTeX {#latex}
+
+Mintlify unterstützt [LaTeX](https://www.latex-project.org) über die Komponente Latex.
+
+<Latex>8 x (vk x H1 - H2) = (0,1)</Latex>
+
+```md
+<Latex>8 x (vk x H1 - H2) = (0,1)</Latex>
+```

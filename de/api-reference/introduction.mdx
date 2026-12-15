@@ -1,0 +1,33 @@
+---
+title: 'Überblick über die API-Referenz des Plant Store'
+description: 'Einführung in die Beispiel-API des Plant Store, einschließlich Basis-URL, Authentifizierungsschema und Aufbau der generierten Endpunktseiten.'
+---
+
+<Note>
+  Wenn du keine API-Referenzdokumentation erstellen möchtest, kannst du diesen
+  Abschnitt löschen, indem du den Ordner api-reference entfernst.
+</Note>
+
+## Willkommen {#welcome}
+
+Es gibt zwei Möglichkeiten, API-Dokumentation zu erstellen: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) und [MDX-Komponenten](https://mintlify.com/docs/api-playground/mdx/configuration). Für das Starter-Kit verwenden wir die folgende OpenAPI-Spezifikation.
+
+<Card
+  title="Plant-Store-Endpunkte"
+  icon="leaf"
+  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
+>
+  Die OpenAPI-Spezifikationsdatei ansehen
+</Card>
+
+## Authentifizierung {#authentication}
+
+Alle API-Endpunkte werden mit Bearer-Tokens authentifiziert, die aus der Spezifikationsdatei übernommen werden.
+
+```json
+"security": [
+  {
+    "bearerAuth": []
+  }
+]
+```
