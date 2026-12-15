@@ -1,0 +1,68 @@
+---
+title: "Site keyboard shortcuts"
+description: "Use the shortcuts help overlay and the command palette to get around the personal website from the keyboard."
+---
+
+The personal website has two keyboard features: a shortcuts help overlay that lists the site's shortcuts, and a command palette that lets you jump to a page or run an action by typing its name ⌨️.
+
+These are shortcuts for the personal website. For shortcuts in these docs, see [keyboard shortcuts](/keyboard-shortcuts).
+
+## Shortcuts help overlay
+
+Press `?` to open the **Keyboard shortcuts** overlay. Press `?` again, press `Esc`, or click outside the panel to close it.
+
+The `?` shortcut is ignored while you are typing in a text field, so you can still type a question mark in a form.
+
+The overlay reads its list from `src/constants/shortcuts.js`. Each entry has a `keys` array, shown as separate keys, and a `description`:
+
+```js src/constants/shortcuts.js
+{ keys: ["?"], description: "Show this keyboard shortcuts help" },
+```
+
+To change what the overlay shows, add, edit or remove entries in that file.
+
+## Command palette
+
+Press `Cmd+K` on macOS or `Ctrl+K` on Windows and Linux to open the command palette. Press the same shortcut again, or press `Esc`, to close it. Clicking outside the panel also closes it.
+
+Start typing to filter the commands. The palette matches what you type against each command's label and keywords, so `rss` finds **Subscribe via RSS** and `books` finds **Go to Reading list**. The best matches are listed first.
+
+| Key | Action |
+| --- | --- |
+| `↓` / `↑` | Move to the next or previous command. The selection wraps around at either end. |
+| `Enter` | Run the selected command and close the palette. |
+| `Esc` | Close the palette. |
+
+You can also hover over a command to select it and click it to run it.
+
+### Commands
+
+Commands are grouped under **Navigation**, **Blog**, **Social** and **Actions**.
+
+| Group | Command | What it does |
+| --- | --- | --- |
+| Navigation | **Go to Home** | Opens `/`. |
+| Navigation | **Go to Blog** | Opens `/blog`. |
+| Navigation | **Go to Timeline** | Opens `/timeline`. |
+| Navigation | **Go to Uses** | Opens `/uses`. |
+| Navigation | **Go to Now** | Opens `/now`. |
+| Navigation | **Go to Reading list** | Opens `/reading-list`. |
+| Navigation | **Go to Talks** | Opens `/talks`. |
+| Blog | **Subscribe via RSS** | Opens the RSS feed at `/feed.xml`. |
+| Social | **Open GitHub** | Opens Patrick's GitHub profile in a new tab. |
+| Social | **Open LinkedIn** | Opens LinkedIn in a new tab. |
+| Actions | **Copy current URL** | Copies the current page's URL to your clipboard. |
+| Actions | **Scroll to top** | Scrolls smoothly to the top of the page. |
+
+### Add a command
+
+Commands live in the `commands` array in `src/constants/commands.js`. Each command has an `id`, a `label`, a `group` and a list of `keywords` to match against, plus either an `href` to open or a `run` function to call:
+
+```js src/constants/commands.js
+{ id: "talks", label: "Go to Talks", group: "Navigation", keywords: ["talks", "speaking"], href: "/talks" },
+```
+
+- An `href` that starts with `http` opens in a new tab. Any other `href` opens in the current tab.
+- `run` takes priority over `href` when a command has both.
+- The optional `shortcut` field shows a key hint next to the command in the palette.
+- `group` must be one of the names in `COMMAND_GROUPS` in the same file, or the command is not shown.
