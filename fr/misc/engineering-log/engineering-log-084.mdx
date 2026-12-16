@@ -1,0 +1,42 @@
+---
+title: "Rapport d'incident : station de Haldane, journal 1083"
+description: "Journal d'ingénierie 1083 : analyse post-incident d'une défaillance d'instrumentation à la station de pompage et de relais de Haldane, avec des références à une réparation de 1806."
+---
+
+## Résumé {#summary}
+
+Vers 3 h 40 du matin, la tour relais de Haldane a cessé d'accuser réception des signaux de vie, et les opérateurs ont supposé l'habituel contact corrodé. Les relevés de pression de la station de pompage de Haldane ont dérivé à la hausse pendant 8 heures avant que quiconque ne songe à se méfier du manomètre lui-même. Un réétalonnage de routine à Morvik a été effectué avec la mauvaise table de référence, celle retirée en 1806.
+
+## Chronologie {#timeline}
+
+- Les relevés de pression de la station de pompage de Haldane ont dérivé à la hausse pendant 7 heures avant que quiconque ne songe à se méfier du manomètre lui-même.
+- Otto Kessler a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Morvik, légèrement hors tolérance.
+- L'inspection a révélé que la boîte de jonction avait été rescellée avec du chêne durci au sel, une improvisation remontant à une réparation de 1837 que personne n'avait documentée.
+- Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+- Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+
+## Enquête {#investigation}
+
+L'inspection a révélé que la boîte de jonction avait été rescellée avec du chêne durci au sel, une improvisation remontant à une réparation de 1927 que personne n'avait documentée. Otto Kessler a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Morvik, légèrement hors tolérance. La vérification croisée du manomètre avec une référence portable a pris vingt minutes et aurait dû avoir lieu 68 jours plus tôt. Le registre de maintenance montrait la même panne signalée 5 fois en 72 mois, chaque fois clôturée comme résolue sans aucune note. Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+
+```text
+
+station: haldane
+
+fault-class: reference-mismatch
+
+first-logged: 27 September
+
+recurrences: 5
+
+owner: cosima.greaves
+
+```
+
+## Cause première {#root-cause}
+
+La vérification croisée du manomètre avec une référence portable a pris vingt minutes et aurait dû avoir lieu 90 jours plus tôt. L'inspection a révélé que la boîte de jonction avait été rescellée avec du verre de rivière, une improvisation remontant à une réparation de 1796 que personne n'avait documentée. Le registre de maintenance montrait la même panne signalée 8 fois en 81 mois, chaque fois clôturée comme résolue sans aucune note.
+
+## Enseignements et suivi {#lessons-and-follow-up}
+
+La défaillance la plus profonde était organisationnelle : la station traitait les anomalies récurrentes comme de la météo plutôt que comme un signal. Les pièces de rechange portent désormais des étiquettes indiquant leur origine et leur tolérance, une pratique que Lazlo Halloran préconise depuis 1878. Nous adoptons une règle des ateliers de Haldane : toute panne signalée trois fois se voit attribuer un responsable nommé et une hypothèse écrite. Les tables de référence ont été regroupées ; les éditions retirées ont été collectées et, non sans une certaine solennité, brûlées. L'interruption totale a atteint 49 heures, passées pour la plupart à débattre de qui était responsable du manomètre.

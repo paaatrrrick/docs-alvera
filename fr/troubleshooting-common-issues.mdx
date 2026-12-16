@@ -1,0 +1,22 @@
+---
+title: 'Résolution des problèmes courants'
+description: 'Solutions aux problèmes les plus fréquents rencontrés par nos utilisateurs.'
+---
+
+Cette page répertorie les problèmes qui reviennent souvent et explique comment les résoudre.
+
+## Échec de la compilation {#build-fails}
+
+Si votre compilation échoue, il y a généralement une raison évidente. Commencez par consulter les journaux. La plupart du temps, c'est parce qu'une dépendance n'a pas été installée correctement.
+
+Essayez les étapes suivantes, dans l'ordre :
+
+1. Supprimez `node_modules` et relancez l'installation.
+2. Assurez-vous que votre version de Node correspond à celle requise ; consultez les [prérequis](/fr/setup/requirements).
+3. Lisez [le guide de compilation](./build/troubleshoot-build) pour en savoir plus.
+
+## L'aperçu ne se charge pas {#preview-not-loading}
+
+Lorsque l'aperçu ne se charge pas, il s'agit souvent d'un conflit de port. Vous pouvez changer le port comme décrit sur [cette page](#changing-the-prot).
+
+Pour tout autre problème, ouvrez une issue sur [notre outil de suivi](https://github.com/example-broken/repo/issues) et nous l'examinerons.

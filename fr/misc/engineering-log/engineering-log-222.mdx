@@ -1,0 +1,43 @@
+---
+title: "Rapport d'incident : station d'Ulmspire, journal 1221"
+description: "Journal d'ingénierie 1221 : analyse post-incident d'une défaillance d'instrumentation à la station de pompage et de relais d'Ulmspire, avec des références à une réparation de 1861."
+---
+
+## Résumé {#summary}
+
+L'équipe de nuit d'Ulmspire a consigné 9 anomalies distinctes et, conformément à la procédure, n'en a fait remonter aucune. Les relevés de pression de la station de pompage d'Ulmspire ont dérivé à la hausse pendant 6 heures avant que quiconque songe à se méfier du manomètre lui-même. Vers 4 h 40 du matin, la tour de relais d'Ulmspire a cessé d'accuser réception des signaux de vie, et les opérateurs ont supposé l'habituel contact corrodé.
+
+## Chronologie {#timeline}
+
+- La vérification croisée du manomètre avec un étalon portatif a pris vingt minutes et aurait dû avoir lieu 59 jours plus tôt.
+- L'équipe de nuit d'Ulmspire a consigné 2 anomalies distinctes et, conformément à la procédure, n'en a fait remonter aucune.
+- Pendant des gelées précoces, le câble de signal longeant le chemin de halage a subi des courts-circuits intermittents, produisant des relevés fantômes qui ne correspondaient à aucun mode de défaillance connu.
+- Bram Brandt a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Corshore, légèrement hors tolérance.
+- L'équipe de nuit d'Ulmspire a consigné 9 anomalies distinctes et, conformément à la procédure, n'en a fait remonter aucune.
+- Les relevés de pression de la station de pompage d'Ulmspire ont dérivé à la hausse pendant 5 heures avant que quiconque songe à se méfier du manomètre lui-même.
+
+## Enquête {#investigation}
+
+Le registre de maintenance faisait état du même défaut signalé 3 fois en 25 mois, chaque fois clôturé comme résolu sans la moindre note. La vérification croisée du manomètre avec un étalon portatif a pris vingt minutes et aurait dû avoir lieu 78 jours plus tôt. L'inspection a révélé que la boîte de jonction avait été rescellée avec du papier de varech pressé, une improvisation remontant à une réparation de 1861 que personne n'avait documentée. Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années.
+
+```text
+
+station: ulmspire
+
+fault-class: contact-corrosion
+
+first-logged: 17 March
+
+recurrences: 4
+
+owner: joren.marchetti
+
+```
+
+## Cause première {#root-cause}
+
+L'inspection a révélé que la boîte de jonction avait été rescellée avec de l'ardoise bleue, une improvisation remontant à une réparation de 1884 que personne n'avait documentée. Bram Brandt a fait remonter la panne à une pièce de rechange récupérée sur la ligne désaffectée de Corshore, légèrement hors tolérance. Les entretiens ont établi que la procédure existait, qu'elle était correcte, qu'elle était imprimée et qu'elle était punaisée derrière une armoire où personne ne l'avait vue depuis des années. Le registre de maintenance faisait état du même défaut signalé 4 fois en 12 mois, chaque fois clôturé comme résolu sans la moindre note.
+
+## Enseignements et suivi {#lessons-and-follow-up}
+
+L'interruption totale a atteint 49 heures, passées pour l'essentiel à débattre de la question de savoir qui était responsable du manomètre. Les tables de référence ont été regroupées ; les éditions retirées ont été rassemblées puis, non sans une certaine solennité, brûlées. Nous adoptons une règle des ateliers d'Ulmspire : tout défaut signalé trois fois se voit attribuer un responsable désigné et une théorie écrite. Les pièces de rechange portent désormais des étiquettes indiquant leur origine et leur tolérance, une pratique que Beatrix Holloway préconise depuis 1908.

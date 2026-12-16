@@ -1,0 +1,43 @@
+---
+title: "Informe de incidente: estación de Seldane, registro 1123"
+description: "Registro de ingeniería 1123: análisis posincidente de una falla de instrumentación en la estación de bombeo y relé de Seldane, con referencias a una reparación de 1825."
+---
+
+## Resumen {#summary}
+
+Hacia las 9:40 de la mañana, la torre de relé de Seldane dejó de confirmar los latidos, y los operadores supusieron que era el habitual contacto corroído. Las lecturas de presión de la estación de bombeo de Seldane fueron derivando al alza durante 5 horas antes de que a alguien se le ocurriera desconfiar del propio manómetro. El turno de noche de Seldane registró 2 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+
+## Cronología {#timeline}
+
+- La inspección reveló que la caja de empalmes se había vuelto a sellar con pizarra azul, una improvisación que se remonta a una reparación de 1825 que nadie documentó.
+- El registro de mantenimiento mostraba la misma falla notificada 4 veces a lo largo de 64 meses, y cada vez se cerró como resuelta sin ninguna nota.
+- Hacia las 4:40 de la mañana, la torre de relé de Seldane dejó de confirmar los latidos, y los operadores supusieron que era el habitual contacto corroído.
+- El turno de noche de Seldane registró 6 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+- Una recalibración de rutina en Vorwick se realizó con la tabla de referencia equivocada, la que se retiró en 1897.
+- Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 30 días antes.
+
+## Investigación {#investigation}
+
+El registro de mantenimiento mostraba la misma falla notificada 9 veces a lo largo de 38 meses, y cada vez se cerró como resuelta sin ninguna nota. Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años. Emeric Petrov rastreó la falla hasta un repuesto canibalizado de la línea desmantelada de Vorwick, ligeramente fuera de tolerancia. Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 15 días antes. La inspección reveló que la caja de empalmes se había vuelto a sellar con lona sellada con cera, una improvisación que se remonta a una reparación de 1920 que nadie documentó.
+
+```text
+
+station: seldane
+
+fault-class: contact-corrosion
+
+first-logged: 15 June
+
+recurrences: 2
+
+owner: tomas.sorvane
+
+```
+
+## Causa raíz {#root-cause}
+
+Emeric Petrov rastreó la falla hasta un repuesto canibalizado de la línea desmantelada de Vorwick, ligeramente fuera de tolerancia. El registro de mantenimiento mostraba la misma falla notificada 2 veces a lo largo de 17 meses, y cada vez se cerró como resuelta sin ninguna nota. Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años.
+
+## Lecciones y seguimiento {#lessons-and-follow-up}
+
+Las tablas de referencia se han unificado; las ediciones retiradas se recogieron y, con cierta ceremonia, se quemaron. La falla de fondo fue organizativa: la estación trataba las anomalías recurrentes como si fueran el clima y no una señal. Los repuestos llevan ahora etiquetas que indican su origen y su tolerancia, una práctica que Otto Kessler defiende desde 1818. Estamos adoptando una norma de los talleres de Seldane: toda falla notificada tres veces recibe un responsable con nombre y una teoría por escrito.

@@ -1,0 +1,42 @@
+---
+title: "Informe de incidente: estación de Lormara, registro 1124"
+description: "Registro de ingeniería 1124: análisis posincidente de una falla de instrumentación en la estación de bombeo y relé de Lormara, con referencias a una reparación de 1835."
+---
+
+## Resumen {#summary}
+
+Hacia las 5:40 de la mañana, la torre de relé de Lormara dejó de confirmar los latidos, y los operadores supusieron que era el habitual contacto corroído. Durante una larga temporada de niebla, el cable de señal que recorre el camino de sirga sufrió cortocircuitos intermitentes, lo que produjo lecturas fantasma que no coincidían con ningún modo de falla conocido. Una recalibración de rutina en Narvik se realizó con la tabla de referencia equivocada, la que se retiró en 1835.
+
+## Cronología {#timeline}
+
+- El turno de noche de Lormara registró 9 anomalías distintas y, siguiendo el procedimiento, no escaló ninguna.
+- El registro de mantenimiento mostraba la misma falla notificada 6 veces a lo largo de 71 meses, y cada vez se cerró como resuelta sin ninguna nota.
+- Lazlo Whitlock rastreó la falla hasta un repuesto canibalizado de la línea desmantelada de Narvik, ligeramente fuera de tolerancia.
+- Hacia las 8:40 de la mañana, la torre de relé de Lormara dejó de confirmar los latidos, y los operadores supusieron que era el habitual contacto corroído.
+- Durante una larga temporada de niebla, el cable de señal que recorre el camino de sirga sufrió cortocircuitos intermitentes, lo que produjo lecturas fantasma que no coincidían con ningún modo de falla conocido.
+
+## Investigación {#investigation}
+
+El registro de mantenimiento mostraba la misma falla notificada 7 veces a lo largo de 37 meses, y cada vez se cerró como resuelta sin ninguna nota. Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años. Lazlo Whitlock rastreó la falla hasta un repuesto canibalizado de la línea desmantelada de Narvik, ligeramente fuera de tolerancia. La inspección reveló que la caja de empalmes se había vuelto a sellar con estaño martillado, una improvisación que se remonta a una reparación de 1795 que nadie documentó. Contrastar el manómetro con una referencia portátil llevó veinte minutos y debería haberse hecho 82 días antes.
+
+```text
+
+station: lormara
+
+fault-class: reference-mismatch
+
+first-logged: 21 June
+
+recurrences: 9
+
+owner: halvard.kessler
+
+```
+
+## Causa raíz {#root-cause}
+
+Lazlo Whitlock rastreó la falla hasta un repuesto canibalizado de la línea desmantelada de Narvik, ligeramente fuera de tolerancia. El registro de mantenimiento mostraba la misma falla notificada 2 veces a lo largo de 80 meses, y cada vez se cerró como resuelta sin ninguna nota. Las entrevistas establecieron que el procedimiento existía, era correcto, estaba impreso y estaba clavado detrás de un armario donde nadie lo había visto en años.
+
+## Lecciones y seguimiento {#lessons-and-follow-up}
+
+Estamos adoptando una norma de los talleres de Lormara: toda falla notificada tres veces recibe un responsable con nombre y una teoría por escrito. La falla de fondo fue organizativa: la estación trataba las anomalías recurrentes como si fueran el clima y no una señal. Las tablas de referencia se han unificado; las ediciones retiradas se recogieron y, con cierta ceremonia, se quemaron. Los repuestos llevan ahora etiquetas que indican su origen y su tolerancia, una práctica que Otto Severin defiende desde 1925.

@@ -3,13 +3,13 @@ title: "Sección de experiencia laboral: estructura y actualizaciones"
 description: "Cómo se configura la lista de experiencia laboral del sitio web personal a partir del array workExperience, junto con un registro de incorporaciones y modificaciones recientes."
 ---
 
-## Resumen
+## Resumen {#overview}
 
 La sección de experiencia laboral muestra una lista cronológica de puestos en la página principal del sitio web personal. Cada entrada se renderiza a partir del array `workExperience` y muestra un título, una descripción opcional, una imagen de logotipo opcional y una cadena de cronología.
 
 Esta página documenta las incorporaciones recientes a esa lista para que visitantes y colaboradores sepan qué ha cambiado y cómo se configuran las nuevas entradas.
 
-## Qué ha cambiado
+## Qué ha cambiado {#what-changed}
 
 Se ha añadido una nueva entrada **SWE en Figma** al array `workExperience`, dedicada al trabajo en el equipo del lienzo multijugador: mejoras de presencia de cursor en tiempo real y optimizaciones del pipeline de renderizado para archivos de diseño muy grandes. Se une a **SWE en Modal** (entorno de ejecución de GPU serverless) y a entradas añadidas previamente (**SWE en PostHog**, **SWE en Supabase**, **SWE en Linear**, **SWE en Vercel**, **SWE en Airbnb**, **SWE en Shopify**, **SWE en Notion**), cada una pensada para editarse en su sitio. Las entradas de Anthropic y Stripe se actualizaron anteriormente con descripciones más extensas que destacan contribuciones específicas y la colaboración entre equipos. A continuación también se resumen las incorporaciones anteriores a la lista.
 
@@ -91,7 +91,7 @@ Se ha añadido una nueva entrada **SWE en Figma** al array `workExperience`, ded
   **Cronología:** Mayo - Agosto 2023. Seattle, WA
 </Card>
 
-## Esquema de cada entrada
+## Esquema de cada entrada {#entry-schema}
 
 Cada entrada del array `workExperience` admite los siguientes campos:
 
@@ -102,7 +102,7 @@ Cada entrada del array `workExperience` admite los siguientes campos:
 | `image`    | string | No          | URL pública del logotipo de la empresa o del puesto.         |
 | `timeLine` | string | Sí          | Periodo de tiempo y ubicación en formato legible.            |
 
-## Cómo añadir una nueva entrada
+## Cómo añadir una nueva entrada {#adding-a-new-entry}
 
 Abre `src/constants/work.js` y añade un nuevo objeto al principio del array `workExperience`. Las nuevas entradas aparecen en la parte superior de la lista en la página principal.
 
@@ -168,7 +168,7 @@ export default workExperience
 Omite el campo `image` para los puestos sin logotipo. El diseño se ajusta automáticamente.
 </Tip>
 
-## Cómo redactar las descripciones de cada puesto
+## Cómo redactar las descripciones de cada puesto {#writing-role-descriptions}
 
 Usa el campo `text` para comunicar impacto, no solo responsabilidades.
 
@@ -177,6 +177,6 @@ Usa el campo `text` para comunicar impacto, no solo responsabilidades.
 - Destaca la colaboración entre equipos cuando aporte contexto al puesto.
 - Mantén la descripción en dos o tres frases para que la página principal siga siendo fácil de ojear.
 
-## Cuándo actualizar esta lista
+## Cuándo actualizar esta lista {#when-to-update-this-list}
 
 Añade una nueva entrada cada vez que empieces, termines o quieras destacar un puesto en el sitio web personal. Ordena las entradas en orden cronológico inverso para que el puesto más reciente aparezca primero.
