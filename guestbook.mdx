@@ -9,7 +9,7 @@ This page is a draft for the Guestbook launch on November 5, 2026. Everything fo
 
 ## Overview
 
-The guestbook lets visitors leave a short note on your personal website 👋. Each entry has a name and a message. Entries are listed newest first, 20 per page.
+The guestbook lets visitors leave a short note on your personal website 👋. Each entry has a name and a message. Entries are listed 20 per page, newest first by default. Visitors can re-sort and search the entries on the current page.
 
 For now, entries are stored in the visitor's browser (`localStorage`), so each browser only sees the entries signed from it.
 
@@ -37,13 +37,28 @@ The new entry shows up right away at the top of the list ✍️, unless it is he
 
 Below the form, the page shows the total number of published entries, then each entry with its name, the date it was signed and the message.
 
+### Sort and search entries
+
+A toolbar between the form and the list shows the entry count, a **Search entries** field and a **Sort entries** button group.
+
+The **Sort entries** group has two buttons:
+
+- **Newest** (the default) lists the most recently signed entries first.
+- **Most reactions** orders entries by their total reaction count, adding up all four reaction buttons. Entries with the same count keep their newest-first order.
+
+To find an entry, type in the **Search entries** field. The list shows only entries whose name or message contains the text. Matching ignores case and leading or trailing spaces. While a search is active, the count reads **X of Y entries**, where X is the number of matches and Y is the total number of published entries. Clear the field to show every entry again.
+
+<Note>
+Sorting and searching only apply to the 20 entries on the current page, not to every page. To sort or search other entries, go to their page with **Newer** or **Older** first.
+</Note>
+
 ### Reactions
 
 Each entry has four reaction buttons: 👋 ❤️ 🔥 😂. Clicking one adds a reaction to that entry, and the button shows the running count next to the emoji. Visitors can react as many times as they like.
 
 ### Paging
 
-The page lists 20 entries at a time, newest first. When there are more than 20, **Newer** and **Older** buttons appear under the list with **Page X of Y** between them.
+The page lists 20 entries at a time, newest first. Each page always holds the same 20 entries, whatever sort or search you choose (see [Sort and search entries](#sort-and-search-entries)). When there are more than 20, **Newer** and **Older** buttons appear under the list with **Page X of Y** between them.
 
 ## Entry limits
 
