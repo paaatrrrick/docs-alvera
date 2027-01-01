@@ -13,4 +13,20 @@ This glossary defines the terms used throughout these docs. Skim it once, then r
 - **Snippet**: A reusable block of content that you can include on multiple pages.
 - **Frontmatter**: The YAML block at the top of an MDX file. It sets page metadata such as `title` and `description`.
 
+## Personal website terms
+
+These terms come from the personal website's features.
+
+- **Guestbook**: The `/guestbook` page where visitors leave a short note. It is off until you set `REACT_APP_GUESTBOOK=on` at build time. See [Guestbook](/guestbook).
+- **Entry**: One signed note in the guestbook. It has a name of up to 40 characters and a message of up to 280 characters.
+- **Held entry**: An entry waiting for review instead of being published. You publish or hide it from `/guestbook/moderation`.
+- **Blocked words**: The comma-separated list in `REACT_APP_GUESTBOOK_BLOCKED_WORDS`. An entry that contains any of these words is held for review.
+- **Reaction**: An emoji count on a guestbook entry. Each entry offers 👋 ❤️ 🔥 😂.
+- **Daily limit**: The number of times one browser can sign the guestbook each day. The limit is 3, and it resets at midnight UTC.
+- **View counter**: The `ViewCounter` component that records and shows the read count for one post. See [Post view counter](/post-view-counter).
+- **Site views**: The `SiteViews` component that shows the total reads across every post.
+- **Post meta**: The byline under a post title. The `PostMeta` component renders the date, reading time and view count in one line.
+- **Reading time**: The estimated minutes to read a post, shown as `N min read`. The site counts 200 words per minute and never shows less than 1 minute.
+- **Project status**: The lifecycle badge on a project card, either `Active` or `Archived`. See [Projects](/projects).
+
 If you are just getting started, read the [quickstart](/quickstart) first. Then set up your environment with the [local development guide](/development).
